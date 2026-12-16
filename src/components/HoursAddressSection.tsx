@@ -50,7 +50,7 @@ export function HoursAddressSection() {
 
           <div className="min-w-0 lg:col-span-8">
             <table className="w-full border-collapse text-left">
-              <thead>
+              <thead className="sr-only sm:not-sr-only">
                 <tr className="border-b border-ink text-sm font-medium text-ink">
                   <th scope="col" className="py-3 pr-4">
                     Service
@@ -65,12 +65,14 @@ export function HoursAddressSection() {
               </thead>
               <tbody className="divide-y divide-rule text-sm text-ink-2">
                 {PROPERTY_HOURS.map((row) => (
-                  <tr key={row.label}>
-                    <th scope="row" className="py-4 pr-4 font-medium text-ink">
+                  <tr key={row.label} className="block py-4 sm:table-row sm:py-0">
+                    <th scope="row" className="block font-medium text-ink sm:table-cell sm:py-4 sm:pr-4">
                       {row.label}
                     </th>
-                    <td className="py-4 pr-4">{row.value}</td>
-                    <td className="py-4 text-right text-muted">{row.note}</td>
+                    <td className="mt-1 block sm:mt-0 sm:table-cell sm:py-4 sm:pr-4">{row.value}</td>
+                    <td className="mt-0.5 block text-left text-muted sm:mt-0 sm:table-cell sm:py-4 sm:text-right">
+                      {row.note}
+                    </td>
                   </tr>
                 ))}
               </tbody>

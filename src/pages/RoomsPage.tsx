@@ -122,10 +122,10 @@ export function RoomsPage({ onSelectRoom }: RoomsPageProps) {
                       ))}
                     </ul>
 
-                    <div className="mt-[var(--space-lg)] flex flex-wrap items-center gap-3">
+                    <div className="mt-[var(--space-lg)] flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                       <MagneticPressButton
                         onClick={() => onSelectRoom(room)}
-                        className="atelier-btn"
+                        className="atelier-btn w-full sm:w-auto"
                       >
                         Reserve {room.shortName}
                       </MagneticPressButton>

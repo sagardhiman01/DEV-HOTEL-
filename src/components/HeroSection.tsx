@@ -28,16 +28,16 @@ export function HeroSection({ onBookRoom }: HeroSectionProps) {
             Four room tiers upstairs and an independent family café downstairs.
           </p>
 
-          <div className="hero-stagger mt-[var(--space-xl)] flex flex-wrap items-center gap-[var(--space-lg)]">
+          <div className="hero-stagger mt-[var(--space-lg)] flex flex-col items-stretch gap-3 sm:mt-[var(--space-xl)] sm:flex-row sm:flex-wrap sm:items-center sm:gap-[var(--space-lg)]">
             <MagneticPressButton
               onClick={onBookRoom}
-              className="atelier-btn atelier-btn--paper"
+              className="atelier-btn atelier-btn--paper w-full sm:w-auto"
             >
               Reserve a room
             </MagneticPressButton>
             <Link
               to="/restaurant"
-              className="text-base text-paper underline decoration-paper decoration-1 underline-offset-4 transition-colors hover:text-paper-3"
+              className="inline-flex min-h-11 items-center justify-center text-base text-paper underline decoration-paper decoration-1 underline-offset-4 transition-colors hover:text-paper-3 sm:justify-start"
             >
               Visit the café menu
             </Link>

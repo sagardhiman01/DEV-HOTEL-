@@ -78,8 +78,8 @@ export function RestaurantSection({ onReserveTable }: RestaurantSectionProps) {
               </div>
             </dl>
 
-            <div className="mt-[var(--space-xl)] flex flex-wrap items-center gap-[var(--space-lg)]">
-              <Link to="/restaurant" className="atelier-btn atelier-btn--quiet">
+            <div className="mt-[var(--space-xl)] flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-[var(--space-lg)]">
+              <Link to="/restaurant" className="atelier-btn atelier-btn--quiet w-full sm:w-auto">
                 Open full restaurant page
               </Link>
             </div>
@@ -143,7 +143,7 @@ export function RestaurantSection({ onReserveTable }: RestaurantSectionProps) {
                     {dish.name}
                   </div>
                   <div className="text-sm text-ink-2 sm:col-span-5">{dish.description}</div>
-                  <div className="flex items-center justify-end sm:col-span-3">
+                  <div className="flex items-center justify-start pt-1 sm:col-span-3 sm:justify-end sm:pt-0">
                     <ExpandingActionButton
                       active={saved}
                       baseLabel="Save dish"
@@ -166,15 +166,18 @@ export function RestaurantSection({ onReserveTable }: RestaurantSectionProps) {
             })}
           </DirectionalSlidePanel>
 
-          <div className="mt-[var(--space-xl)] flex flex-wrap items-center justify-between gap-4 border-t border-ink pt-[var(--space-lg)]">
+          <div className="mt-[var(--space-xl)] flex flex-col gap-4 border-t border-ink pt-[var(--space-lg)] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <p className="text-sm text-ink-2">
               Walk-in diners and hotel guests are seated daily from {HOTEL_PROFILE.diningHours}.
             </p>
-            <div className="flex flex-wrap items-center gap-[var(--space-lg)]">
-              <MagneticPressButton onClick={onReserveTable} className="atelier-btn">
+            <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-[var(--space-lg)]">
+              <MagneticPressButton onClick={onReserveTable} className="atelier-btn w-full sm:w-auto">
                 Reserve a dining table
               </MagneticPressButton>
-              <Link to="/restaurant#menu" className="atelier-link text-sm">
+              <Link
+                to="/restaurant#menu"
+                className="atelier-link inline-flex min-h-11 items-center justify-center text-sm sm:justify-start"
+              >
                 View all sixteen dishes
               </Link>
             </div>

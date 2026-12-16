@@ -3,7 +3,7 @@ import { CURRENT_YEAR, HOTEL_PROFILE } from '../data/hotelData';
 
 export function Footer() {
   return (
-    <footer className="border-t border-ink bg-paper py-[var(--space-2xl)] text-sm text-ink-2">
+    <footer className="border-t border-ink bg-paper pb-24 pt-[var(--space-2xl)] text-sm text-ink-2 sm:py-[var(--space-2xl)]">
       <div className="container">
         <div className="grid gap-[var(--gap-columns)] md:grid-cols-12">
           <div className="md:col-span-5">

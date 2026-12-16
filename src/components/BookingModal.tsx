@@ -85,7 +85,7 @@ export function BookingModal({ state, onClose }: BookingModalProps) {
       onClick={onClose}
     >
       <div
-        className="panel-enter atelier-stock relative w-full max-w-lg p-6 sm:p-8"
+        className="panel-enter atelier-stock relative max-h-[90dvh] w-full max-w-lg overflow-y-auto p-5 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -175,7 +175,7 @@ export function BookingModal({ state, onClose }: BookingModalProps) {
                     onClick={() => setGuestCount((c) => Math.max(1, c - 1))}
                     disabled={guestCount <= 1}
                     aria-label="Decrease party size"
-                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] text-ink hover:bg-paper-2 disabled:opacity-40"
+                    className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] text-ink hover:bg-paper-2 disabled:opacity-40"
                   >
                     <Minus size={15} weight="regular" />
                   </button>
@@ -187,7 +187,7 @@ export function BookingModal({ state, onClose }: BookingModalProps) {
                     onClick={() => setGuestCount((c) => Math.min(10, c + 1))}
                     disabled={guestCount >= 10}
                     aria-label="Increase party size"
-                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] text-ink hover:bg-paper-2 disabled:opacity-40"
+                    className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] text-ink hover:bg-paper-2 disabled:opacity-40"
                   >
                     <Plus size={15} weight="regular" />
                   </button>

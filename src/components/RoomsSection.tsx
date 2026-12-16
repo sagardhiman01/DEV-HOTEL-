@@ -98,7 +98,7 @@ export function RoomsSection({ onSelectRoom }: RoomsSectionProps) {
             />
 
             {filter === 'ALL' && (
-              <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted">
+              <div className="flex w-full flex-wrap items-center gap-2 text-xs text-muted sm:w-auto">
                 <span>Order:</span>
                 {(
                   [
@@ -111,7 +111,7 @@ export function RoomsSection({ onSelectRoom }: RoomsSectionProps) {
                     key={opt.key}
                     type="button"
                     onClick={() => handleSortChange(opt.key)}
-                    className={`cursor-pointer rounded-[var(--radius-pill)] border px-2.5 py-1 transition-colors ${
+                    className={`min-h-10 cursor-pointer rounded-[var(--radius-pill)] border px-3.5 py-1.5 transition-colors sm:min-h-8 sm:px-2.5 sm:py-1 ${
                       sortMode === opt.key
                         ? 'border-ink bg-ink text-paper'
                         : 'border-rule bg-paper text-ink-2 hover:border-ink'
@@ -205,24 +205,24 @@ export function RoomsSection({ onSelectRoom }: RoomsSectionProps) {
                       </ExpandableDetails>
                     </div>
 
-                    <div className="mt-[var(--space-md)] flex flex-wrap items-center justify-between gap-2 border-t border-rule pt-[var(--space-md)]">
-                      <div className="flex flex-wrap items-center gap-2">
+                    <div className="mt-[var(--space-md)] flex flex-col gap-3 border-t border-rule pt-[var(--space-md)] sm:flex-row sm:items-center sm:justify-between">
+                      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
                         <button
                           type="button"
                           aria-expanded={isExpanded}
                           aria-controls={`details-${room.id}`}
                           onClick={() => setExpandedId(isExpanded ? null : room.id)}
-                          className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-[var(--radius-pill)] border border-rule bg-paper px-3 text-sm text-ink-2 transition-colors hover:border-ink hover:text-ink"
+                          className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-pill)] border border-rule bg-paper px-3 text-sm text-ink-2 transition-colors hover:border-ink hover:text-ink sm:min-h-10"
                         >
                           <MorphPlusMinusIcon open={isExpanded} />
-                          <span>{isExpanded ? 'Hide amenities' : 'Room details'}</span>
+                          <span>{isExpanded ? 'Hide info' : 'Details'}</span>
                         </button>
 
                         <ExpandingActionButton
                           active={isSaved}
                           baseLabel="Save"
                           activeLabel="Saved"
-                          extraLabel="to shortlist"
+                          extraLabel="to list"
                           onClick={() =>
                             isSaved
                               ? removeItem(room.id)
@@ -239,7 +239,7 @@ export function RoomsSection({ onSelectRoom }: RoomsSectionProps) {
                       <MagneticPressButton
                         magnetic={false}
                         onClick={() => onSelectRoom(room)}
-                        className="atelier-btn atelier-btn--quiet min-h-11 px-5 text-sm"
+                        className="atelier-btn atelier-btn--quiet min-h-11 w-full px-5 text-sm sm:w-auto"
                       >
                         Book {room.shortName}
                       </MagneticPressButton>

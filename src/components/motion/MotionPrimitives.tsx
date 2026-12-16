@@ -23,6 +23,10 @@ interface MagneticPressButtonProps extends ButtonHTMLAttributes<HTMLButtonElemen
   children: ReactNode;
 }
 
+const isCoarsePointer = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(pointer: coarse)').matches;
+
 export function MagneticPressButton({
   magnetic = true,
   className = '',
@@ -36,7 +40,7 @@ export function MagneticPressButton({
 
   useEffect(() => {
     const el = btnRef.current;
-    if (!el || !magnetic || isReducedMotion()) return;
+    if (!el || !magnetic || isReducedMotion() || isCoarsePointer()) return;
     xToRef.current = gsap.quickTo(el, 'x', { duration: 0.35, ease: 'power3.out' });
     yToRef.current = gsap.quickTo(el, 'y', { duration: 0.35, ease: 'power3.out' });
     return () => {
@@ -45,7 +49,7 @@ export function MagneticPressButton({
   }, [magnetic]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
-    if (!magnetic || isReducedMotion() || !btnRef.current) return;
+    if (!magnetic || isReducedMotion() || isCoarsePointer() || !btnRef.current) return;
     const rect = btnRef.current.getBoundingClientRect();
     const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.2;
     const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.25;
@@ -121,14 +125,24 @@ export function SlidingTabStrip<T extends string>({
     if (!activeBtn || !indicator) return;
 
     const left = activeBtn.offsetLeft;
+    const top = activeBtn.offsetTop;
     const width = activeBtn.offsetWidth;
+    const height = activeBtn.offsetHeight;
 
     if (immediate || isReducedMotion()) {
-      gsap.set(indicator, { x: left, width, opacity: 1 });
+      gsap.set(indicator, {
+        x: left,
+        y: variant === 'pill' ? top : top + height - 2,
+        width,
+        height: variant === 'pill' ? height : 2,
+        opacity: 1,
+      });
     } else {
       gsap.to(indicator, {
         x: left,
+        y: variant === 'pill' ? top : top + height - 2,
         width,
+        height: variant === 'pill' ? height : 2,
         opacity: 1,
         duration: 0.34,
         ease: 'power3.out',
@@ -143,9 +157,18 @@ export function SlidingTabStrip<T extends string>({
   });
 
   useEffect(() => {
+    const container = containerRef.current;
     const onResize = () => positionIndicator(true);
     window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    let ro: ResizeObserver | null = null;
+    if (container && typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(() => positionIndicator(true));
+      ro.observe(container);
+    }
+    return () => {
+      window.removeEventListener('resize', onResize);
+      ro?.disconnect();
+    };
   });
 
   const handleSelect = (key: T) => {
@@ -161,7 +184,7 @@ export function SlidingTabStrip<T extends string>({
       ref={containerRef}
       role="tablist"
       aria-label={ariaLabel}
-      className={`relative inline-flex flex-wrap gap-1.5 ${
+      className={`relative flex w-full flex-wrap gap-1.5 sm:inline-flex sm:w-auto ${
         variant === 'pill'
           ? 'rounded-[var(--radius-pill)] border border-rule bg-card p-1'
           : 'border-b border-rule pb-1'
@@ -172,8 +195,8 @@ export function SlidingTabStrip<T extends string>({
         aria-hidden="true"
         className={
           variant === 'pill'
-            ? 'pointer-events-none absolute top-1 bottom-1 left-0 rounded-[var(--radius-pill)] bg-ink'
-            : 'pointer-events-none absolute bottom-0 left-0 h-[2px] bg-accent'
+            ? 'pointer-events-none absolute top-0 left-0 rounded-[var(--radius-pill)] bg-ink'
+            : 'pointer-events-none absolute top-0 left-0 h-[2px] bg-accent'
         }
         style={{ opacity: 0 }}
       />
@@ -190,7 +213,7 @@ export function SlidingTabStrip<T extends string>({
             role="tab"
             aria-selected={active}
             onClick={() => handleSelect(tab.key)}
-            className={`relative z-10 inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-pill)] px-4 text-sm font-medium whitespace-nowrap transition-colors duration-200 ${
+            className={`relative z-10 inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-pill)] px-3.5 text-sm font-medium whitespace-nowrap transition-colors duration-200 sm:min-h-10 sm:flex-none sm:px-4 ${
               variant === 'pill'
                 ? active
                   ? 'text-paper'
@@ -525,7 +548,7 @@ export function ExpandingActionButton({
           onClick();
         }}
         data-active={active ? 'true' : 'false'}
-        className={`expand-btn inline-flex min-h-10 cursor-pointer items-center rounded-[var(--radius-pill)] border px-3.5 text-sm font-medium transition-colors duration-200 ${
+        className={`expand-btn inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-[var(--radius-pill)] border px-3.5 text-sm font-medium transition-colors duration-200 sm:min-h-10 sm:w-auto ${
           active
             ? 'border-ink bg-ink text-paper'
             : 'border-rule bg-paper text-ink-2 hover:border-ink hover:text-ink'

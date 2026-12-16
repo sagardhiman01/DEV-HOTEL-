@@ -36,8 +36,9 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-xs);
+  max-width: 100%;
   min-height: 48px;
-  padding: 0 var(--space-lg);
+  padding: 0 var(--space-md);
   border: var(--rule-hair) solid var(--color-ink);
   border-radius: var(--radius-pill);
   background: var(--color-ink);
@@ -45,11 +46,18 @@
   font-family: var(--font-body);
   font-size: var(--text-md);
   font-weight: 500;
-  line-height: 1;
-  white-space: nowrap;
+  line-height: 1.1;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+@media (min-width: 40rem) {
+  .atelier-btn {
+    padding: 0 var(--space-lg);
+    white-space: nowrap;
+  }
 }
 
 .atelier-btn:hover {
@@ -241,12 +249,18 @@
   );
 }
 
+.hero-gallery-frame {
+  padding: var(--space-xs);
+  border-radius: var(--space-2xs);
+  background: linear-gradient(160deg, var(--card-lit), var(--color-card) 55%, var(--card-shade));
+  box-shadow: var(--shadow-card), inset 1px 1px 0 var(--lit);
+}
+
+@media (min-width: 40rem) {
   .hero-gallery-frame {
     padding: var(--space-sm);
-    border-radius: var(--space-2xs);
-    background: linear-gradient(160deg, var(--card-lit), var(--color-card) 55%, var(--card-shade));
-    box-shadow: var(--shadow-card), inset 1px 1px 0 var(--lit);
   }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .atelier-btn,

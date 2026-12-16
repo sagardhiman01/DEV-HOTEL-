@@ -151,11 +151,11 @@ export function ShortlistDrawer() {
   return (
     <>
       {/* Floating Shortlist Toggle Button (03 · Animated Counter + 05 · Magnetic + 01 · Press) */}
-      <div className="fixed right-5 bottom-5 z-[var(--z-sticky)]">
+      <div className="fixed right-4 bottom-4 z-[var(--z-sticky)] sm:right-5 sm:bottom-5">
         <MagneticPressButton
           onClick={() => setDrawerOpen(true)}
           aria-label={`Open stay and dining shortlist with ${items.length} saved items`}
-          className="atelier-btn shadow-lg"
+          className="atelier-btn min-h-11 px-4 text-sm shadow-lg sm:min-h-12 sm:px-5 sm:text-base"
         >
           <BookmarkSimple size={17} weight="regular" aria-hidden="true" />
           <span>Shortlist</span>
@@ -180,7 +180,7 @@ export function ShortlistDrawer() {
               <button
                 type="button"
                 onClick={handleUndo}
-                className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-[var(--radius-pill)] border border-ink bg-ink px-3 text-xs font-medium text-paper"
+                className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-[var(--radius-pill)] border border-ink bg-ink px-3.5 text-xs font-medium text-paper"
               >
                 <ArrowCounterClockwise size={14} weight="regular" aria-hidden="true" />
                 <span>Undo</span>
@@ -189,7 +189,7 @@ export function ShortlistDrawer() {
                 type="button"
                 onClick={dismissUndo}
                 aria-label="Dismiss undo notice"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center text-muted hover:text-ink"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center text-muted hover:text-ink"
               >
                 <X size={15} weight="regular" />
               </button>
@@ -240,7 +240,7 @@ export function ShortlistDrawer() {
                 <span className="text-sm text-muted">
                   Saved (<AnimatedNumber value={items.length} />)
                 </span>
-                <div className="flex gap-1.5">
+                <div className="flex flex-wrap gap-1.5">
                   {(
                     [
                       { key: 'custom', label: 'Custom order' },
@@ -252,7 +252,7 @@ export function ShortlistDrawer() {
                       key={opt.key}
                       type="button"
                       onClick={() => handleSort(opt.key)}
-                      className={`min-h-8 cursor-pointer rounded-[var(--radius-pill)] border px-2.5 text-xs font-medium transition-colors ${
+                      className={`min-h-10 cursor-pointer rounded-[var(--radius-pill)] border px-3 text-xs font-medium transition-colors sm:min-h-8 sm:px-2.5 ${
                         sortBy === opt.key
                           ? 'border-ink bg-ink text-paper'
                           : 'border-rule bg-card text-ink-2 hover:border-ink'
@@ -325,9 +325,9 @@ export function ShortlistDrawer() {
                               reorderItems(idx, idx - 1);
                             }}
                             aria-label={`Move ${item.title} up`}
-                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] text-ink-2 hover:bg-paper-2 disabled:opacity-30"
+                            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] text-ink-2 hover:bg-paper-2 disabled:opacity-30"
                           >
-                            <ArrowUp size={14} weight="regular" />
+                            <ArrowUp size={15} weight="regular" />
                           </button>
                           <button
                             type="button"
@@ -338,15 +338,15 @@ export function ShortlistDrawer() {
                               reorderItems(idx, idx + 1);
                             }}
                             aria-label={`Move ${item.title} down`}
-                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] text-ink-2 hover:bg-paper-2 disabled:opacity-30"
+                            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] text-ink-2 hover:bg-paper-2 disabled:opacity-30"
                           >
-                            <ArrowDown size={14} weight="regular" />
+                            <ArrowDown size={15} weight="regular" />
                           </button>
                           <button
                             type="button"
                             onClick={() => handleRemove(item.id)}
                             aria-label={`Remove ${item.title}`}
-                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] text-muted hover:text-ink"
+                            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] text-muted hover:text-ink"
                           >
                             <Trash size={15} weight="regular" />
                           </button>

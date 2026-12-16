@@ -176,7 +176,7 @@ export function RestaurantPage({ onReserveTable }: RestaurantPageProps) {
                 ariaLabel="Full menu categories"
               />
 
-              <div className="flex items-center gap-1.5 text-xs text-muted">
+              <div className="flex w-full flex-wrap items-center gap-2 text-xs text-muted sm:w-auto">
                 <span>Sort:</span>
                 {(
                   [
@@ -188,7 +188,7 @@ export function RestaurantPage({ onReserveTable }: RestaurantPageProps) {
                     key={opt.key}
                     type="button"
                     onClick={() => handleSort(opt.key)}
-                    className={`cursor-pointer rounded-[var(--radius-pill)] border px-2.5 py-1 transition-colors ${
+                    className={`min-h-10 cursor-pointer rounded-[var(--radius-pill)] border px-3.5 py-1.5 transition-colors sm:min-h-8 sm:px-2.5 sm:py-1 ${
                       sortOrder === opt.key
                         ? 'border-ink bg-ink text-paper'
                         : 'border-rule bg-paper text-ink-2 hover:border-ink'
@@ -221,7 +221,7 @@ export function RestaurantPage({ onReserveTable }: RestaurantPageProps) {
                     </div>
                     <div className="text-sm text-ink-2 sm:col-span-4">{dish.description}</div>
                     <div className="text-sm text-muted sm:col-span-2">{dish.servingNote}</div>
-                    <div className="flex items-center justify-end sm:col-span-2">
+                    <div className="flex items-center justify-start pt-1 sm:col-span-2 sm:justify-end sm:pt-0">
                       <ExpandingActionButton
                         active={saved}
                         baseLabel="Save"
@@ -245,11 +245,11 @@ export function RestaurantPage({ onReserveTable }: RestaurantPageProps) {
             </div>
           </DirectionalSlidePanel>
 
-          <div className="mt-[var(--space-xl)] flex flex-wrap items-center justify-between gap-4 border-t border-ink pt-[var(--space-lg)]">
+          <div className="mt-[var(--space-xl)] flex flex-col items-stretch gap-4 border-t border-ink pt-[var(--space-lg)] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <p className="text-sm text-ink-2">
               Family booths and café seating are open daily from {HOTEL_PROFILE.diningHours}.
             </p>
-            <MagneticPressButton onClick={onReserveTable} className="atelier-btn">
+            <MagneticPressButton onClick={onReserveTable} className="atelier-btn w-full sm:w-auto">
               Reserve a dining table
             </MagneticPressButton>
           </div>

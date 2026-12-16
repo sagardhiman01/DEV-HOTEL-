@@ -183,7 +183,7 @@ export function BookingContactSection() {
                         onClick={() => setGuestCount((c) => Math.max(1, c - 1))}
                         disabled={guestCount <= 1}
                         aria-label="Decrease guest count"
-                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] text-ink hover:bg-paper-2 disabled:opacity-40"
+                        className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] text-ink hover:bg-paper-2 disabled:opacity-40"
                       >
                         <Minus size={15} weight="regular" />
                       </button>
@@ -195,7 +195,7 @@ export function BookingContactSection() {
                         onClick={() => setGuestCount((c) => Math.min(8, c + 1))}
                         disabled={guestCount >= 8}
                         aria-label="Increase guest count"
-                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] text-ink hover:bg-paper-2 disabled:opacity-40"
+                        className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] text-ink hover:bg-paper-2 disabled:opacity-40"
                       >
                         <Plus size={15} weight="regular" />
                       </button>
