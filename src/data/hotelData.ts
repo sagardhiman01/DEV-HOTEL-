@@ -58,19 +58,71 @@ export interface GalleryItem {
   caption: string;
 }
 
+export interface GuestReview {
+  id: string;
+  author: string;
+  timing: string;
+  rating: number;
+  quote: string;
+}
+
 export const HOTEL_PROFILE = {
-  name: 'Dev Hotel and Restaurant',
-  restaurantName: 'Dev Café and Family Restaurant',
+  name: 'Dev Hotel & Restaurant',
+  restaurantName: 'Dev Café & Family Restaurant',
   googleRating: '4.8',
   googleReviewCount: 59,
-  addressSlot: 'Address to be synced from Google Business Profile',
-  phoneSlot: 'Phone number to be synced from Google Business Profile',
-  whatsappDigits: '',
-  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Dev+Hotel+%26+Restaurant',
+  addressSlot:
+    'Opp Patanjali Yog Peeth, Roorkee, NH 334, Delhi - Haridwar Rd, Santarshah, Haridwar, Uttarakhand 249402',
+  shortAddress: 'Opp. Patanjali Yog Peeth, NH 334, Haridwar',
+  plusCode: 'W242+4R Haridwar, Uttarakhand',
+  phoneSlot: '080 6275 7679',
+  secondaryPhone: '+91 98970 29265',
+  whatsappDigits: '919897029265',
+  googleMapsUrl:
+    'https://www.google.com/maps/place/Dev+Hotel+%26+Restaurant/data=!4m7!3m6!1s0x390c05fbce518237:0x40c99e27b4b56281!8m2!3d29.9052675!4d78.0020237!16s%2Fg%2F11yls1v3nl!19sChIJN4JRzvsFDDkRgWK1tCeeyUA?authuser=0&hl=en',
   checkInTime: '12:00 PM',
   checkOutTime: '11:00 AM',
   diningHours: '7:00 AM to 11:00 PM daily',
 };
+
+export const GOOGLE_REVIEWS: GuestReview[] = [
+  {
+    id: 'r1',
+    author: 'Advocate Vishal Puri',
+    timing: '6 months ago',
+    rating: 5,
+    quote: 'Nice hotel and service best quality of food and best location',
+  },
+  {
+    id: 'r2',
+    author: 'Danish Siddiqui',
+    timing: 'a year ago',
+    rating: 5,
+    quote:
+      'Best hotel , Best service and best food , all staff good habits and low charge in our patanjali haridwar',
+  },
+  {
+    id: 'r3',
+    author: 'PARDEEP KUMAR',
+    timing: '6 months ago',
+    rating: 5,
+    quote: 'Best service and best quality of food good location',
+  },
+  {
+    id: 'r4',
+    author: 'GAUTAM SINGH JATAV',
+    timing: '6 months ago',
+    rating: 5,
+    quote: 'Good staff minimum charges best hotel in haridwar',
+  },
+  {
+    id: 'r5',
+    author: 'Ankur Saini',
+    timing: 'Google Hotels',
+    rating: 5,
+    quote: 'Best hotel and services and best staff, good location in haridwar patanjali',
+  },
+];
 
 export const ROOMS: RoomType[] = [
   {
@@ -83,12 +135,12 @@ export const ROOMS: RoomType[] = [
     cooling: 'Split inverter AC',
     ventilation: 'Sheer draped window',
     summary:
-      'Spacious air-conditioned room with fluted timber wall lighting, king bedding, smart TV, Wi-Fi, and room service.',
+      'Air-conditioned room with split AC above the draped window, double bed with fresh linens, seating sofa, and attached bathroom.',
     details:
-      'Our flagship AC accommodation built for families and longer stays. Features warm indirect cove lighting behind a solid wood headboard, an upholstered king bed with fresh cotton linens, a dedicated work/luggage console, and rapid room service straight from our kitchen downstairs.',
-    image: '/images/room-deluxe-ac.jpg',
-    width: 1200,
-    height: 900,
+      'Built for families and multi-night travelers seeking comfort along NH 334. Features split air conditioning, comfortable seating for tea and meals ordered downstairs, wall television, and 24-hour desk assistance.',
+    image: '/images/profile/room-2.jpg',
+    width: 1080,
+    height: 720,
     amenities: [
       'Split inverter AC',
       'King bed with cotton linens',
@@ -108,12 +160,12 @@ export const ROOMS: RoomType[] = [
     cooling: 'Split AC',
     ventilation: 'Full daylight window',
     summary:
-      'Clean climate-controlled room tailored for solo travelers and couples with attached bath and warm reading sconces.',
+      'Climate-controlled room with arched dark-wood headboard, cozy seating sofa, glass coffee table, and attached bath.',
     details:
-      'Designed around crisp efficiency and quiet rest after travel. Offers split air conditioning, bedside reading lamps with accessible charging sockets, a teak wardrobe, clean porcelain flooring, and daily housekeeping.',
-    image: '/images/room-standard-ac.jpg',
-    width: 1200,
-    height: 900,
+      'Designed around quiet rest and practical convenience near Patanjali Yog Peeth. Offers split air conditioning, sofa seating for visitors, glass center table for room dining, and daily housekeeping.',
+    image: '/images/profile/room-3.jpg',
+    width: 1080,
+    height: 720,
     amenities: [
       'Split air conditioning',
       'Queen bed',
@@ -133,12 +185,12 @@ export const ROOMS: RoomType[] = [
     cooling: 'Designer ceiling fan',
     ventilation: 'Cross-ventilated French windows',
     summary:
-      'High-ceiling airy room with wide French windows for natural cross-ventilation, solid wood bed, and serene daylight.',
+      'Spacious ventilated room with ceiling fan, double bed plus extra single bed, wooden wardrobe, wall TV, and bright windows.',
     details:
-      'Preferred by guests who enjoy natural air circulation and generous daylight. Built with a higher ceiling, silent walnut-finish ceiling fan, wide French-style casement doors, teak nightstands, and all core hotel services.',
-    image: '/images/room-deluxe-nonac.jpg',
-    width: 1200,
-    height: 900,
+      'Preferred by families and small groups seeking natural airflow and generous floor space. Includes a double bed with an additional single bed, silent ceiling fan, large wardrobe, flat-screen TV, and room service.',
+    image: '/images/profile/room-1.jpg',
+    width: 1080,
+    height: 720,
     amenities: [
       'Silent designer ceiling fan',
       'Wide cross-ventilated windows',
@@ -158,12 +210,12 @@ export const ROOMS: RoomType[] = [
     cooling: 'High-speed ceiling fan',
     ventilation: 'Sunlit street-free window',
     summary:
-      'Dependable, spotless room with fresh cotton linens, private washroom, ceiling fan, and round-the-clock desk support.',
+      'Dependable, clean budget room with fresh linens, ceiling fan, private attached washroom, and round-the-clock desk support.',
     details:
-      'An honest, well-kept room for budget-conscious travelers, solo visitors, and overnight stopovers. Includes a supportive queen bed, high-speed ceiling fan, clean attached bathroom, luggage rack, and full parking access.',
-    image: '/images/room-standard-nonac.jpg',
-    width: 1200,
-    height: 900,
+      'An honest, well-kept room for budget-conscious highway travelers and Patanjali visitors. Includes crisp cotton bedding, high-speed ceiling fan, clean attached bathroom, luggage space, and forecourt parking.',
+    image: '/images/profile/room-1.jpg',
+    width: 1080,
+    height: 720,
     amenities: [
       'High-speed ceiling fan',
       'Queen bed with cotton sheets',
@@ -412,56 +464,65 @@ export const PROPERTY_HOURS: PropertyHourRow[] = [
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'g1',
-    title: 'Hotel and Café Exterior',
+    title: 'Dev Hotel & Restaurant Facade',
     category: 'Exterior',
-    image: '/images/hero-exterior.jpg',
-    width: 1408,
-    height: 768,
-    caption: 'White architectural facade, illuminated signage, and ground-floor glass café seating.',
+    image: '/images/profile/exterior-facade.jpg',
+    width: 1080,
+    height: 720,
+    caption: 'Full NH 334 property view with main Dev Hotel wing, illuminated signage, and paved parking.',
   },
   {
     id: 'g2',
-    title: 'Deluxe AC Room',
-    category: 'AC rooms',
-    image: '/images/room-deluxe-ac.jpg',
-    width: 1200,
-    height: 900,
-    caption: 'King bed, fluted timber wall lighting, smart TV, and split inverter cooling.',
+    title: 'Ground-Floor Café & Signboard',
+    category: 'Exterior',
+    image: '/images/profile/exterior-cafe.jpg',
+    width: 1280,
+    height: 960,
+    caption: 'Street-level Dev Hotel & Restaurant signboard, glass café entry, and pull-in guest parking.',
   },
   {
     id: 'g3',
-    title: 'Standard AC Room',
+    title: 'Deluxe AC Room',
     category: 'AC rooms',
-    image: '/images/room-standard-ac.jpg',
-    width: 1200,
-    height: 900,
-    caption: 'Crisp cotton bedding, bedside reading sconces, and quiet split AC.',
+    image: '/images/profile/room-2.jpg',
+    width: 1080,
+    height: 720,
+    caption: 'Real Google profile photo showing split AC unit, draped window, double bed, and attached bath.',
   },
   {
     id: 'g4',
-    title: 'Deluxe Non-AC Room',
-    category: 'Non-AC rooms',
-    image: '/images/room-deluxe-nonac.jpg',
-    width: 1200,
-    height: 900,
-    caption: 'High ceiling, silent walnut fan, and cross-ventilated French casement windows.',
+    title: 'Standard AC Room & Seating',
+    category: 'AC rooms',
+    image: '/images/profile/room-3.jpg',
+    width: 1080,
+    height: 720,
+    caption: 'Arched wooden headboard, guest seating sofa, coffee table, and golden window drapes.',
   },
   {
     id: 'g5',
-    title: 'Standard Non-AC Room',
+    title: 'Family Non-AC Room',
     category: 'Non-AC rooms',
-    image: '/images/room-standard-nonac.jpg',
-    width: 1200,
-    height: 900,
-    caption: 'Bright sunlit room with queen bed, ceiling fan, and private attached bath.',
+    image: '/images/profile/room-1.jpg',
+    width: 1080,
+    height: 720,
+    caption: 'Ventilated family layout with double bed, extra single bed, ceiling fan, wardrobe, and TV.',
   },
   {
     id: 'g6',
-    title: 'Dev Café and Family Restaurant',
+    title: 'Family Restaurant & Dining Hall',
     category: 'Restaurant and café',
-    image: '/images/restaurant-cafe.jpg',
-    width: 1408,
-    height: 768,
-    caption: 'Independent ground-floor glass dining room and espresso bar counter.',
+    image: '/images/profile/dining-hall.jpg',
+    width: 1080,
+    height: 720,
+    caption: 'Glass-topped wooden dining tables, cushioned seating, ceiling fans, and sunlit family hall.',
+  },
+  {
+    id: 'g7',
+    title: 'Reception Lounge',
+    category: 'Exterior',
+    image: '/images/profile/reception.jpg',
+    width: 1080,
+    height: 720,
+    caption: 'Welcome desk at Dev Hotel & Restaurant with Char Dham pilgrimage artwork and guest lounge seating.',
   },
 ];

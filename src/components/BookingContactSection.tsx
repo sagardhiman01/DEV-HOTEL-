@@ -218,19 +218,18 @@ export function BookingContactSection() {
 
           <div className="reveal-up min-w-0 lg:col-span-6">
             <figure>
-              <div className="atelier-photo aspect-[4/3] w-full">
+              <div className="atelier-photo aspect-[3/2] w-full">
                 <img
-                  src="/images/room-deluxe-nonac.jpg"
-                  alt="Deluxe Non-AC Room with open French windows, walnut ceiling fan, and natural sunlight"
-                  width={1200}
-                  height={900}
-                  loading="lazy"
+                  src="/images/profile/reception.jpg"
+                  alt="Dev Hotel & Restaurant reception desk and guest welcome lounge opposite Patanjali Yog Peeth"
+                  width={1080}
+                  height={720}
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </div>
               <figcaption className="mt-[var(--space-sm)] text-sm text-ink-2">
-                Deluxe Non-AC Room with wide French windows, natural cross-ventilation, and teak
-                furniture.
+                Reception desk and guest welcome lounge opposite Patanjali Yog Peeth on NH 334.
               </figcaption>
             </figure>
           </div>

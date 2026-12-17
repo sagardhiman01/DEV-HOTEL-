@@ -81,7 +81,7 @@ export function BookingModal({ state, onClose }: BookingModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label={mode === 'room' ? 'Book a hotel room' : 'Reserve a café table'}
-      className="fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-ink/60 p-4"
+      className="fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-[var(--color-hero-ground)]/80 p-4"
       onClick={onClose}
     >
       <div

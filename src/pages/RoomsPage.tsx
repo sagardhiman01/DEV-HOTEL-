@@ -21,9 +21,9 @@ interface RoomsPageProps {
 type FilterTab = 'ALL' | RoomCategory;
 
 const ROOM_TABS = [
-  { key: 'ALL' as const, label: 'All four rooms', stainClass: 'bg-ink' },
-  { key: 'AC' as const, label: 'AC rooms (2)', stainClass: 'bg-[var(--stain-4)]' },
-  { key: 'Non-AC' as const, label: 'Non-AC rooms (2)', stainClass: 'bg-[var(--stain-2)]' },
+  { key: 'ALL' as const, label: 'All four rooms', stainClass: 'bg-accent' },
+  { key: 'AC' as const, label: 'AC rooms (2)', stainClass: 'bg-accent' },
+  { key: 'Non-AC' as const, label: 'Non-AC rooms (2)', stainClass: 'bg-muted' },
 ];
 
 export function RoomsPage({ onSelectRoom }: RoomsPageProps) {
@@ -41,7 +41,7 @@ export function RoomsPage({ onSelectRoom }: RoomsPageProps) {
     <>
       <section className="bg-paper pb-[var(--space-2xl)] pt-[var(--space-2xl)]">
         <div className="container">
-          <div className="grid items-end gap-[var(--gap-columns)] border-t border-ink pt-[var(--space-lg)] lg:grid-cols-12">
+          <div className="grid items-end gap-[var(--gap-columns)] border-t border-rule pt-[var(--space-lg)] lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-7">
               <h1 className="hero-stagger font-display text-ink">AC and Non-AC rooms</h1>
             </div>
@@ -155,7 +155,7 @@ export function RoomsPage({ onSelectRoom }: RoomsPageProps) {
         </DirectionalSlidePanel>
       </section>
 
-      <section className="border-t border-ink bg-paper-2 py-[var(--section-gap-s)]">
+      <section className="border-t border-rule bg-paper-2 py-[var(--section-gap-s)]">
         <div className="container">
           <div className="reveal-up">
             <h2 className="font-display text-ink">Room specifications at a glance</h2>
@@ -167,7 +167,7 @@ export function RoomsPage({ onSelectRoom }: RoomsPageProps) {
           <div className="reveal-up mt-[var(--space-xl)] overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-ink text-sm font-medium text-ink">
+                <tr className="border-b border-rule text-sm font-medium text-ink">
                   <th scope="col" className="py-3 pr-4">Room tier</th>
                   <th scope="col" className="py-3 pr-4">Cooling</th>
                   <th scope="col" className="py-3 pr-4">Bedding</th>

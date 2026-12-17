@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { NavLink, Link } from 'react-router-dom';
+import { BrandLogo } from './BrandLogo';
 import { HOTEL_PROFILE } from '../data/hotelData';
 import {
   AnimatedNumber,
@@ -64,9 +65,9 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
         <Link
           to="/"
           aria-label={`${HOTEL_PROFILE.name} home`}
-          className="font-display text-lg font-normal tracking-tight text-ink no-underline whitespace-nowrap sm:text-xl"
+          className="no-underline whitespace-nowrap"
         >
-          {HOTEL_PROFILE.name}
+          <BrandLogo compact />
         </Link>
 
         <ul className="hidden items-center gap-7 lg:flex">

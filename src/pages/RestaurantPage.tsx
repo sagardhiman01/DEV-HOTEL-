@@ -70,7 +70,7 @@ export function RestaurantPage({ onReserveTable }: RestaurantPageProps) {
     <>
       <section className="bg-paper pb-[var(--space-2xl)] pt-[var(--space-2xl)]">
         <div className="container">
-          <div className="grid items-end gap-[var(--gap-columns)] border-t border-ink pt-[var(--space-lg)] lg:grid-cols-12">
+          <div className="grid items-end gap-[var(--gap-columns)] border-t border-rule pt-[var(--space-lg)] lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-7">
               <h1 className="hero-stagger font-display text-ink">{HOTEL_PROFILE.restaurantName}</h1>
             </div>
@@ -83,10 +83,10 @@ export function RestaurantPage({ onReserveTable }: RestaurantPageProps) {
 
           <figure className="hero-stagger atelier-photo mt-[var(--space-xl)] aspect-[16/9] max-h-[540px] w-full">
             <img
-              src="/images/restaurant-cafe.jpg"
-              alt="Dev Cafe and Family Restaurant dining tables, espresso bar, and freshly served thali"
-              width={1408}
-              height={768}
+              src="/images/profile/dining-hall.jpg"
+              alt="Dev Café and Family Restaurant dining tables, cushioned seating, and ceiling fans"
+              width={1080}
+              height={720}
               fetchPriority="high"
               className="h-full w-full object-cover"
             />
@@ -94,7 +94,7 @@ export function RestaurantPage({ onReserveTable }: RestaurantPageProps) {
         </div>
       </section>
 
-      <section id="sessions" className="border-y border-ink bg-paper-2 py-[var(--section-gap-s)]">
+      <section id="sessions" className="restaurant-band py-[var(--section-gap-s)]">
         <div className="container grid gap-[var(--gap-columns)] lg:grid-cols-12">
           <div className="reveal-up min-w-0 lg:col-span-5">
             <h2 className="font-display text-ink">Independent café and dining wing</h2>
@@ -105,28 +105,28 @@ export function RestaurantPage({ onReserveTable }: RestaurantPageProps) {
             </p>
 
             <dl className="atelier-ruled mt-[var(--space-xl)]">
-              <div className="flex items-center justify-between py-3 text-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
                 <dt className="flex items-center gap-2 text-muted">
                   <Clock size={16} weight="regular" aria-hidden="true" />
                   Daily service
                 </dt>
                 <dd className="font-medium text-ink">{HOTEL_PROFILE.diningHours}</dd>
               </div>
-              <div className="flex items-center justify-between py-3 text-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
                 <dt className="flex items-center gap-2 text-muted">
                   <Coffee size={16} weight="regular" aria-hidden="true" />
                   Coffee and snacks
                 </dt>
                 <dd className="font-medium text-ink">Fresh espresso and chai counter</dd>
               </div>
-              <div className="flex items-center justify-between py-3 text-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
                 <dt className="flex items-center gap-2 text-muted">
                   <ForkKnife size={16} weight="regular" aria-hidden="true" />
                   Family seating
                 </dt>
-                <dd className="font-medium text-ink">Booth and four-top marble tables</dd>
+                <dd className="font-medium text-ink">Glass-top tables &amp; cushioned seating</dd>
               </div>
-              <div className="flex items-center justify-between py-3 text-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
                 <dt className="flex items-center gap-2 text-muted">
                   <Leaf size={16} weight="regular" aria-hidden="true" />
                   Kitchen standard
@@ -156,7 +156,7 @@ export function RestaurantPage({ onReserveTable }: RestaurantPageProps) {
 
       <section id="menu" className="bg-paper py-[var(--section-gap-s)]">
         <div className="container">
-          <div className="reveal-up flex flex-col justify-between gap-[var(--space-md)] border-t border-ink pt-[var(--space-lg)] lg:flex-row lg:items-end">
+          <div className="reveal-up flex flex-col justify-between gap-[var(--space-md)] border-t border-rule pt-[var(--space-lg)] lg:flex-row lg:items-end">
             <div>
               <h2 className="font-display text-ink">Full sample menu ledger</h2>
               <p className="lead mt-[var(--space-sm)] text-ink-2">
@@ -190,8 +190,8 @@ export function RestaurantPage({ onReserveTable }: RestaurantPageProps) {
                     onClick={() => handleSort(opt.key)}
                     className={`min-h-10 cursor-pointer rounded-[var(--radius-pill)] border px-3.5 py-1.5 transition-colors sm:min-h-8 sm:px-2.5 sm:py-1 ${
                       sortOrder === opt.key
-                        ? 'border-ink bg-ink text-paper'
-                        : 'border-rule bg-paper text-ink-2 hover:border-ink'
+                        ? 'border-accent bg-accent text-accent-ink'
+                        : 'border-rule bg-paper-2 text-ink-2 hover:border-accent'
                     }`}
                   >
                     {opt.label}
@@ -245,7 +245,7 @@ export function RestaurantPage({ onReserveTable }: RestaurantPageProps) {
             </div>
           </DirectionalSlidePanel>
 
-          <div className="mt-[var(--space-xl)] flex flex-col items-stretch gap-4 border-t border-ink pt-[var(--space-lg)] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="mt-[var(--space-xl)] flex flex-col items-stretch gap-4 border-t border-rule pt-[var(--space-lg)] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <p className="text-sm text-ink-2">
               Family booths and café seating are open daily from {HOTEL_PROFILE.diningHours}.
             </p>

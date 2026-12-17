@@ -1,14 +1,15 @@
 import { Link } from 'react-router-dom';
+import { BrandLogo } from './BrandLogo';
 import { CURRENT_YEAR, HOTEL_PROFILE } from '../data/hotelData';
 
 export function Footer() {
   return (
-    <footer className="border-t border-ink bg-paper pb-24 pt-[var(--space-2xl)] text-sm text-ink-2 sm:py-[var(--space-2xl)]">
+    <footer className="border-t border-rule bg-paper-2 pb-24 pt-[var(--space-2xl)] text-sm text-ink-2 sm:py-[var(--space-2xl)]">
       <div className="container">
         <div className="grid gap-[var(--gap-columns)] md:grid-cols-12">
           <div className="md:col-span-5">
-            <Link to="/" className="font-display block text-2xl font-normal text-ink no-underline">
-              {HOTEL_PROFILE.name}
+            <Link to="/" aria-label={`${HOTEL_PROFILE.name} home`} className="inline-block no-underline">
+              <BrandLogo showSubline />
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-2">
               Deluxe and Standard AC and Non-AC accommodations with an independent ground-floor café

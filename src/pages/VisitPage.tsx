@@ -53,7 +53,7 @@ export function VisitPage() {
     <>
       <section className="bg-paper pb-[var(--space-2xl)] pt-[var(--space-2xl)]">
         <div className="container">
-          <div className="grid items-end gap-[var(--gap-columns)] border-t border-ink pt-[var(--space-lg)] lg:grid-cols-12">
+          <div className="grid items-end gap-[var(--gap-columns)] border-t border-rule pt-[var(--space-lg)] lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-7">
               <h1 className="hero-stagger font-display text-ink">Property gallery and visit guide</h1>
             </div>
@@ -130,7 +130,7 @@ export function VisitPage() {
           role="dialog"
           aria-modal="true"
           aria-label={selected.title}
-          className="fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-ink/75 p-4"
+          className="fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-[var(--color-hero-ground)]/85 p-4"
           onClick={() => setSelected(null)}
         >
           <div

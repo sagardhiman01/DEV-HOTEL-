@@ -170,7 +170,7 @@ export function ShortlistDrawer() {
         <div
           role="status"
           aria-live="polite"
-          className="panel-enter fixed bottom-20 left-1/2 z-[var(--z-toast)] w-[min(92vw,420px)] -translate-x-1/2 border border-ink bg-paper shadow-lg"
+          className="panel-enter fixed bottom-20 left-1/2 z-[var(--z-toast)] w-[min(92vw,420px)] -translate-x-1/2 rounded-[var(--radius-well)] border border-rule bg-paper-2 shadow-card"
         >
           <div className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
             <span className="text-ink-2">
@@ -180,7 +180,7 @@ export function ShortlistDrawer() {
               <button
                 type="button"
                 onClick={handleUndo}
-                className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-[var(--radius-pill)] border border-ink bg-ink px-3.5 text-xs font-medium text-paper"
+                className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-[var(--radius-pill)] border border-accent bg-accent px-3.5 text-xs font-medium text-accent-ink"
               >
                 <ArrowCounterClockwise size={14} weight="regular" aria-hidden="true" />
                 <span>Undo</span>
@@ -209,16 +209,16 @@ export function ShortlistDrawer() {
           role="dialog"
           aria-modal="true"
           aria-label="Stay and dining shortlist planner"
-          className="fixed inset-0 z-[var(--z-modal)] flex justify-end bg-ink/50"
+          className="fixed inset-0 z-[var(--z-modal)] flex justify-end bg-[var(--color-hero-ground)]/80"
           onClick={() => setDrawerOpen(false)}
         >
           <aside
             ref={drawerPanelRef}
             onClick={(e) => e.stopPropagation()}
-            className="flex h-full w-full max-w-md flex-col justify-between border-l border-ink bg-paper p-6"
+            className="flex h-full w-full max-w-md flex-col justify-between border-l border-rule bg-paper p-6"
           >
             <div>
-              <div className="flex items-start justify-between gap-4 border-b border-ink pb-4">
+              <div className="flex items-start justify-between gap-4 border-b border-rule pb-4">
                 <div>
                   <h2 className="font-display text-2xl text-ink">Stay and dining shortlist</h2>
                   <p className="mt-1 text-sm text-ink-2">
@@ -254,8 +254,8 @@ export function ShortlistDrawer() {
                       onClick={() => handleSort(opt.key)}
                       className={`min-h-10 cursor-pointer rounded-[var(--radius-pill)] border px-3 text-xs font-medium transition-colors sm:min-h-8 sm:px-2.5 ${
                         sortBy === opt.key
-                          ? 'border-ink bg-ink text-paper'
-                          : 'border-rule bg-card text-ink-2 hover:border-ink'
+                          ? 'border-accent bg-accent text-accent-ink'
+                          : 'border-rule bg-card text-ink-2 hover:border-accent'
                       }`}
                     >
                       {opt.label}

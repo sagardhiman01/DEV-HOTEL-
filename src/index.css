@@ -1,100 +1,104 @@
-/* Hallmark · shape: Catalogue · genre: editorial · theme: Atelier (deal 1/3, seed dev-hotel-restaurant-boutique-1393·570ad91f·2026-12-16·r0) · redesign: full
- * hero: Ledge · nav: banner over a retracting bar · footer: index columns · imagery: photographs · signature: cotton stock room cards with sample-strip tabs
- * axes: light/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E5 S4 R5 V5 · weakest: S, generic tariffs and guest quotes removed in favour of factual AC/Non-AC room catalogue and separate café ledger */
+/* Hallmark · shape: Catalogue · genre: editorial · theme: custom (by request) · redesign: full
+ * hero: Stage · nav: banner over a retracting bar · footer: index columns · imagery: photographs · signature: architectural arch crest over warm obsidian hospitality surfaces and a contrasting sandstone café band · deal: custom
+ * axes: dark/high-contrast-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+
 @import "tailwindcss";
 @import "./tokens.css";
-@import "./base.css" layer(base);
+@import "./base.css";
 
-/* Atelier card stock & ruled ledger primitives */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+}
+
 .atelier-stock {
   position: relative;
-  border-radius: var(--space-3xs);
-  background: linear-gradient(160deg, var(--card-lit), var(--color-card) 55%, var(--card-shade));
-  box-shadow: var(--shadow-card), inset 1px 1px 0 var(--lit);
-  text-shadow: 0 1px 0 var(--lit);
+  background-color: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-well);
 }
 
-.atelier-stock::after {
-  content: "";
-  position: absolute;
-  inset: 0.75rem;
-  border: var(--rule-hair) solid var(--color-card-edge);
-  pointer-events: none;
-}
-
-.atelier-ruled {
-  border-top: var(--rule-head) solid var(--color-ink);
-}
-
-.atelier-ruled>*+* {
+.atelier-ruled > * {
   border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.atelier-ruled > *:last-child {
+  border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
 .atelier-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-xs);
-  max-width: 100%;
-  min-height: 48px;
-  padding: 0 var(--space-md);
-  border: var(--rule-hair) solid var(--color-ink);
-  border-radius: var(--radius-pill);
-  background: var(--color-ink);
-  color: var(--color-paper);
-  font-family: var(--font-body);
-  font-size: var(--text-md);
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.72rem 1.35rem;
+  font-size: 0.9375rem;
   font-weight: 500;
-  line-height: 1.1;
-  text-align: center;
-  text-decoration: none;
+  border-radius: var(--radius-btn);
+  border: var(--rule-hair) solid transparent;
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  box-shadow: var(--btn-inset-hi);
+  transition-property: opacity, transform, background-color, border-color;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-out);
   cursor: pointer;
-  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-}
-
-@media (min-width: 40rem) {
-  .atelier-btn {
-    padding: 0 var(--space-lg);
-    white-space: nowrap;
-  }
 }
 
 .atelier-btn:hover {
-  background: var(--color-ink-2);
-}
-
-.atelier-btn:active {
-  transform: translateY(1px);
-}
-
-.atelier-btn:disabled,
-.atelier-btn[aria-disabled="true"] {
-  opacity: 0.55;
-  cursor: not-allowed;
-  transform: none;
+  background-color: var(--btn-primary-hover);
 }
 
 .atelier-btn--quiet {
-  background: transparent;
+  background-color: var(--color-paper-3);
   color: var(--color-ink);
-  border-color: var(--color-ink);
+  border-color: var(--color-rule);
+  box-shadow: none;
 }
 
 .atelier-btn--quiet:hover {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background-color: var(--color-paper-2);
+  border-color: var(--accent-border-soft);
 }
 
-.atelier-btn--paper {
-  background: var(--color-paper);
-  color: var(--color-ink);
-  border-color: var(--color-paper);
+/* Contrasting Warm Sandstone Surface for the separate Restaurant & Café wing */
+.restaurant-band {
+  background-color: var(--color-sand);
+  color: var(--color-sand-ink);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  --color-paper: var(--color-sand);
+  --color-paper-2: var(--color-sand-2);
+  --color-card: var(--color-sand-2);
+  --color-ink: var(--color-sand-ink);
+  --color-ink-2: var(--color-sand-ink-2);
+  --color-muted: var(--color-sand-muted);
+  --color-rule: var(--color-sand-rule);
+  --btn-primary-bg: var(--btn-sand-bg);
+  --btn-primary-hover: var(--btn-sand-hover);
+  --btn-primary-text: var(--btn-sand-text);
 }
 
-.atelier-btn--paper:hover {
-  background: var(--color-paper-2);
-  color: var(--color-ink);
+.restaurant-band .atelier-btn--quiet {
+  background-color: var(--color-sand-2);
+  color: var(--color-sand-ink);
+  border-color: var(--color-sand-rule);
+}
+
+.restaurant-band .atelier-btn--quiet:hover {
+  background-color: var(--color-sand);
+  border-color: var(--color-sand-ink-2);
 }
 
 .atelier-link {
@@ -102,85 +106,93 @@
   text-decoration: underline;
   text-decoration-color: var(--color-accent);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  transition: color var(--dur-short) var(--ease-out);
+  text-underline-offset: 0.24em;
+  transition-property: color, text-decoration-color;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-out);
 }
 
 .atelier-link:hover {
   color: var(--color-accent);
 }
 
-.atelier-fill {
-  padding: 0 0.3em;
-  border: var(--rule-hair) dashed var(--color-muted);
-  border-radius: var(--radius-pill);
-  color: var(--color-muted);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+.restaurant-band .atelier-link:hover {
+  color: var(--color-sand-ink);
+  text-decoration-color: var(--color-sand-ink);
 }
 
 .atelier-photo {
-  position: relative;
   overflow: hidden;
-  margin: 0;
-  border-radius: var(--radius-card);
-  background: var(--color-paper-2);
+  background-color: var(--color-paper-3);
+  border-radius: calc(var(--radius-well) - 4px);
 }
 
-.atelier-photo>img {
-  outline: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 10%, transparent);
-  outline-offset: -1px;
-  filter: sepia(0.18) saturate(0.92) contrast(0.96);
+.atelier-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .atelier-input {
   width: 100%;
-  min-height: 48px;
-  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  background-color: var(--color-paper);
   border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-pill);
-  background: var(--color-paper);
+  border-radius: var(--radius-btn);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.9375rem;
   color: var(--color-ink);
-  font-family: var(--font-body);
-  font-size: var(--text-md);
-  transition: border-color var(--dur-micro) var(--ease-out);
+  transition-property: border-color, background-color;
+  transition-duration: 180ms;
 }
 
-.atelier-input:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+.atelier-input::placeholder {
+  color: var(--color-muted);
+}
+
+.atelier-input:focus {
+  border-color: var(--color-accent);
+  background-color: var(--color-paper-2);
 }
 
 .atelier-dropcap::first-letter {
-  float: left;
   font-family: var(--font-display);
-  font-weight: var(--serif-small);
-  font-size: 3.1em;
+  font-size: 3em;
   line-height: 0.84;
-  padding: 0.08em 0.14em 0 0;
-  color: var(--color-accent);
+  float: left;
+  padding-right: 0.12em;
+  padding-top: 0.04em;
+  font-weight: 500;
+  color: var(--color-ink);
 }
 
-/* Smooth panel & accordion animations (content visible by default; enhanced in JS) */
-@keyframes panelEnter {
+.panel-enter {
+  animation: panelFadeSlide 280ms var(--ease-out);
+}
+
+@keyframes panelFadeSlide {
   from {
     opacity: 0;
     transform: translateY(8px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-.panel-enter {
-  animation: panelEnter var(--dur-short) var(--ease-out);
-}
-
 .scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--color-accent);
   transform-origin: left center;
-  transition: transform var(--dur-micro) linear;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
 }
 
 /* 06 · Mouse Spotlight surface */
@@ -193,23 +205,30 @@
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   pointer-events: none;
   opacity: var(--spot-opacity, 0);
-  background: radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-      var(--color-spotlight),
-      transparent 70%);
-  transition: opacity var(--dur-short) var(--ease-out);
+  background: radial-gradient(
+    380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--color-spotlight),
+    transparent 70%
+  );
+  transition-property: opacity;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-out);
   z-index: 1;
 }
 
-/* 08 · Expanding button label reveal (visible by default; @starting-style entrance) */
+/* 08 · Expanding button label reveal */
 .expand-btn-extra {
   display: inline-block;
   overflow: hidden;
   white-space: nowrap;
   opacity: 1;
   transform: translateX(0);
-  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+  transition-property: opacity, transform;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-out);
 }
 
 @starting-style {
@@ -219,46 +238,41 @@
   }
 }
 
-/* Gently moving lightly blurred natural exterior backdrop */
-@keyframes heroBackdropDrift {
-  0% {
-    transform: scale(1.04) translate3d(-1%, -0.5%, 0);
-  }
-  50% {
-    transform: scale(1.08) translate3d(0.9%, 0.6%, 0);
-  }
-  100% {
-    transform: scale(1.05) translate3d(-0.4%, 0.7%, 0);
-  }
-}
-
 .hero-backdrop-drift {
-  background-image: url("/images/hero-exterior.jpg");
+  background-image: url('/images/profile/exterior-facade.jpg');
   background-size: cover;
   background-position: center;
-  filter: blur(2.5px) brightness(0.92);
-  animation: heroBackdropDrift 18s ease-in-out infinite alternate;
+  filter: blur(7px) brightness(0.42);
+  transform-origin: center center;
+  will-change: transform;
+  animation: heroBackdropDrift 26s ease-in-out infinite alternate;
 }
 
 .hero-scrim-veil {
   background: linear-gradient(
-    95deg,
-    var(--color-hero-scrim-strong) 0%,
-    var(--color-hero-scrim-soft) 55%,
-    var(--color-hero-scrim-soft) 100%
+    180deg,
+    var(--color-hero-scrim-soft) 0%,
+    var(--color-hero-scrim-strong) 100%
   );
 }
 
 .hero-gallery-frame {
-  padding: var(--space-xs);
-  border-radius: var(--space-2xs);
-  background: linear-gradient(160deg, var(--card-lit), var(--color-card) 55%, var(--card-shade));
-  box-shadow: var(--shadow-card), inset 1px 1px 0 var(--lit);
+  border-radius: var(--radius-card);
+  border: var(--rule-hair) solid var(--frame-border);
+  background-color: var(--frame-bg);
+  color: var(--color-ink);
+  padding: clamp(0.6rem, 1.2vw, 0.9rem);
 }
 
-@media (min-width: 40rem) {
-  .hero-gallery-frame {
-    padding: var(--space-sm);
+@keyframes heroBackdropDrift {
+  0% {
+    transform: scale(1.07) translate3d(-1.2%, -0.6%, 0);
+  }
+  50% {
+    transform: scale(1.11) translate3d(0.8%, 0.6%, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(1.2%, -0.5%, 0);
   }
 }
 

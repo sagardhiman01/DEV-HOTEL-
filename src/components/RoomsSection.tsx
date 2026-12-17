@@ -25,9 +25,9 @@ type FilterTab = 'ALL' | RoomCategory;
 type SortMode = 'default' | 'ac-first' | 'nonac-first';
 
 const TABS = [
-  { key: 'ALL' as const, label: 'All four rooms', stainClass: 'bg-ink' },
-  { key: 'AC' as const, label: 'AC rooms (2)', stainClass: 'bg-[var(--stain-4)]' },
-  { key: 'Non-AC' as const, label: 'Non-AC rooms (2)', stainClass: 'bg-[var(--stain-2)]' },
+  { key: 'ALL' as const, label: 'All four rooms', stainClass: 'bg-accent' },
+  { key: 'AC' as const, label: 'AC rooms (2)', stainClass: 'bg-accent' },
+  { key: 'Non-AC' as const, label: 'Non-AC rooms (2)', stainClass: 'bg-muted' },
 ];
 
 export function RoomsSection({ onSelectRoom }: RoomsSectionProps) {
@@ -77,7 +77,7 @@ export function RoomsSection({ onSelectRoom }: RoomsSectionProps) {
   return (
     <section id="rooms" className="bg-paper py-[var(--section-gap-s)]">
       <div className="container">
-        <div className="reveal-up flex flex-col justify-between gap-[var(--space-lg)] border-t border-ink pt-[var(--space-lg)] lg:flex-row lg:items-end">
+        <div className="reveal-up flex flex-col justify-between gap-[var(--space-lg)] border-t border-rule pt-[var(--space-lg)] lg:flex-row lg:items-end">
           <div className="min-w-0">
             <h2 className="font-display text-ink">Four room tiers, AC and Non-AC</h2>
             <p className="lead mt-[var(--space-md)] text-ink-2">
@@ -113,8 +113,8 @@ export function RoomsSection({ onSelectRoom }: RoomsSectionProps) {
                     onClick={() => handleSortChange(opt.key)}
                     className={`min-h-10 cursor-pointer rounded-[var(--radius-pill)] border px-3.5 py-1.5 transition-colors sm:min-h-8 sm:px-2.5 sm:py-1 ${
                       sortMode === opt.key
-                        ? 'border-ink bg-ink text-paper'
-                        : 'border-rule bg-paper text-ink-2 hover:border-ink'
+                        ? 'border-accent bg-accent text-accent-ink'
+                        : 'border-rule bg-paper-2 text-ink-2 hover:border-accent'
                     }`}
                   >
                     {opt.label}
@@ -145,7 +145,7 @@ export function RoomsSection({ onSelectRoom }: RoomsSectionProps) {
                           alt={`${room.name} interior`}
                           width={room.width}
                           height={room.height}
-                          loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-cover"
                         />
                       </figure>

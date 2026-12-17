@@ -184,9 +184,9 @@ export function SlidingTabStrip<T extends string>({
       ref={containerRef}
       role="tablist"
       aria-label={ariaLabel}
-      className={`relative flex w-full flex-wrap gap-1.5 sm:inline-flex sm:w-auto ${
+      className={`relative flex w-full flex-wrap gap-1.5 sm:inline-flex sm:w-auto lg:flex-nowrap ${
         variant === 'pill'
-          ? 'rounded-[var(--radius-pill)] border border-rule bg-card p-1'
+          ? 'rounded-[var(--radius-well)] border border-rule bg-card p-1'
           : 'border-b border-rule pb-1'
       }`}
     >
@@ -195,7 +195,7 @@ export function SlidingTabStrip<T extends string>({
         aria-hidden="true"
         className={
           variant === 'pill'
-            ? 'pointer-events-none absolute top-0 left-0 rounded-[var(--radius-pill)] bg-ink'
+            ? 'pointer-events-none absolute top-0 left-0 rounded-[var(--radius-btn)] bg-accent'
             : 'pointer-events-none absolute top-0 left-0 h-[2px] bg-accent'
         }
         style={{ opacity: 0 }}
@@ -213,10 +213,10 @@ export function SlidingTabStrip<T extends string>({
             role="tab"
             aria-selected={active}
             onClick={() => handleSelect(tab.key)}
-            className={`relative z-10 inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-pill)] px-3.5 text-sm font-medium whitespace-nowrap transition-colors duration-200 sm:min-h-10 sm:flex-none sm:px-4 ${
+            className={`relative z-10 inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-btn)] px-3.5 text-sm font-medium whitespace-nowrap transition-colors duration-200 sm:min-h-10 sm:flex-none sm:px-4 ${
               variant === 'pill'
                 ? active
-                  ? 'text-paper'
+                  ? 'text-accent-ink'
                   : 'text-ink-2 hover:text-ink'
                 : active
                   ? 'text-ink'
@@ -227,7 +227,7 @@ export function SlidingTabStrip<T extends string>({
               <span
                 aria-hidden="true"
                 className={`h-3 w-1 rounded-[var(--space-3xs)] ${
-                  active && variant === 'pill' ? 'bg-paper' : tab.stainClass
+                  active && variant === 'pill' ? 'bg-accent-ink' : tab.stainClass
                 }`}
               />
             )}
@@ -550,8 +550,8 @@ export function ExpandingActionButton({
         data-active={active ? 'true' : 'false'}
         className={`expand-btn inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-[var(--radius-pill)] border px-3.5 text-sm font-medium transition-colors duration-200 sm:min-h-10 sm:w-auto ${
           active
-            ? 'border-ink bg-ink text-paper'
-            : 'border-rule bg-paper text-ink-2 hover:border-ink hover:text-ink'
+            ? 'border-accent bg-accent text-accent-ink'
+            : 'border-rule bg-paper text-ink-2 hover:border-accent hover:text-ink'
         } ${className}`}
       >
         <MorphSaveCheckIcon saved={active} />

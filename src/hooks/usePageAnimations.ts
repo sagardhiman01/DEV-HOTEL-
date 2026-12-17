@@ -36,7 +36,7 @@ export function usePageAnimations(routeKey: string) {
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: el,
-            start: 'top 86%',
+            start: 'top 94%',
             once: true,
           },
         });
@@ -54,7 +54,7 @@ export function usePageAnimations(routeKey: string) {
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: group,
-            start: 'top 85%',
+            start: 'top 92%',
             once: true,
           },
         });

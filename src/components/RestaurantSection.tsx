@@ -41,7 +41,7 @@ export function RestaurantSection({ onReserveTable }: RestaurantSectionProps) {
   return (
     <section
       id="restaurant"
-      className="border-y border-ink bg-paper-2 py-[var(--section-gap)]"
+      className="restaurant-band py-[var(--section-gap)]"
     >
       <div className="container">
         <div className="grid items-center gap-[var(--gap-columns)] lg:grid-cols-12">
@@ -87,13 +87,13 @@ export function RestaurantSection({ onReserveTable }: RestaurantSectionProps) {
 
           <div className="reveal-up min-w-0 lg:col-span-7">
             <figure>
-              <div className="atelier-photo aspect-[16/10] w-full">
+              <div className="atelier-photo aspect-[3/2] w-full">
                 <img
-                  src="/images/restaurant-cafe.jpg"
-                  alt="Dev Cafe and Family Restaurant seating, marble tables, espresso counter, and served Indian thali"
-                  width={1408}
-                  height={768}
-                  loading="lazy"
+                  src="/images/profile/dining-hall.jpg"
+                  alt="Dev Café and Family Restaurant indoor dining hall with wooden tables and cushioned chairs"
+                  width={1080}
+                  height={720}
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -105,7 +105,7 @@ export function RestaurantSection({ onReserveTable }: RestaurantSectionProps) {
         </div>
 
         <div className="reveal-up mt-[var(--space-3xl)]">
-          <div className="flex flex-col justify-between gap-[var(--space-md)] border-t border-ink pt-[var(--space-lg)] lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-[var(--space-md)] border-t border-rule pt-[var(--space-lg)] lg:flex-row lg:items-end">
             <div>
               <h3 className="font-display text-ink">Sample café and dining menu</h3>
               <p className="mt-1 text-sm text-muted">
@@ -166,7 +166,7 @@ export function RestaurantSection({ onReserveTable }: RestaurantSectionProps) {
             })}
           </DirectionalSlidePanel>
 
-          <div className="mt-[var(--space-xl)] flex flex-col gap-4 border-t border-ink pt-[var(--space-lg)] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="mt-[var(--space-xl)] flex flex-col gap-4 border-t border-rule pt-[var(--space-lg)] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <p className="text-sm text-ink-2">
               Walk-in diners and hotel guests are seated daily from {HOTEL_PROFILE.diningHours}.
             </p>
