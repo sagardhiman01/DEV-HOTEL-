@@ -4,58 +4,53 @@ interface BrandLogoProps {
 }
 
 /**
- * Bespoke architectural arch & "D" monogram crest for Dev Hotel & Restaurant.
- * Uses CSS variables from tokens.css so emblem strokes adapt seamlessly to the dark Kiln palette.
+ * Minimal monoline architectural roofline and "D" monogram mark for Dev Hotel & Restaurant.
  */
 export function BrandLogo({ compact = false, showSubline = false }: BrandLogoProps) {
+  const iconSize = compact ? 30 : 36;
+
   return (
     <span className="inline-flex items-center gap-3">
-      <span
+      <svg
+        width={iconSize}
+        height={iconSize}
+        viewBox="0 0 36 36"
+        fill="none"
         aria-hidden="true"
-        className={`inline-flex shrink-0 items-center justify-center rounded-xl border border-rule bg-paper-2 shadow-sm ${
-          compact ? 'h-9 w-9 sm:h-10 sm:w-10' : 'h-10 w-10'
-        }`}
+        className="shrink-0 block"
       >
-        <svg
-          width="28"
-          height="28"
-          viewBox="0 0 40 40"
-          fill="none"
-          aria-hidden="true"
-          className="block"
-        >
-          <path
-            d="M8.5 32V17.5C8.5 11.425 13.649 6.5 20 6.5C26.351 6.5 31.5 11.425 31.5 17.5V32"
-            stroke="var(--color-accent)"
-            strokeWidth="1.9"
-            strokeLinecap="round"
-          />
-          <path
-            d="M14.2 31.5V16.8H19.8C23.7 16.8 26.2 19.8 26.2 24.15C26.2 28.5 23.7 31.5 19.8 31.5H14.2Z"
-            stroke="var(--color-ink)"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-          />
-          <circle cx="20" cy="11.2" r="1.5" fill="var(--color-accent)" />
-          <path
-            d="M6.5 32H33.5"
-            stroke="var(--color-accent)"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-          />
-        </svg>
-      </span>
+        <path
+          d="M4 15L18 5L32 15"
+          stroke="var(--color-accent)"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M11 16V30M11 16H17.5C22.2 16 25.5 19.1 25.5 23C25.5 26.9 22.2 30 17.5 30H11"
+          stroke="var(--color-ink)"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M5 30H31"
+          stroke="var(--color-accent)"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+        />
+      </svg>
 
       <span className="flex flex-col leading-none">
         <span
-          className={`font-display font-medium tracking-tight text-ink ${
+          className={`font-display font-normal tracking-tight text-ink ${
             compact ? 'text-base sm:text-xl' : 'text-xl sm:text-2xl'
           }`}
         >
           Dev Hotel &amp; Restaurant
         </span>
         {showSubline && (
-          <span className="mt-1 text-xs text-muted">
+          <span className="mt-1.5 text-xs text-muted">
             Opp. Patanjali Yog Peeth, Haridwar
           </span>
         )}
